@@ -19,10 +19,9 @@
   },
   "stageList": {
     "stageAria": "Etapa: {{name}}",
-    "toggleAria": "{{name}}: {{state}}{{suffix}}",
+    "toggleAria": "{{name}}: {{state}}",
     "absent": "ausente",
     "present": "presente",
-    "cannotRemoveLast": " (no se puede quitar la última etapa activa)",
     "requiredTitle": "Etapa obligatoria",
     "orphanWarn": "⚠ etapa no presente en el concepto actual",
     "boundsError": "! fuera del corchete principal"

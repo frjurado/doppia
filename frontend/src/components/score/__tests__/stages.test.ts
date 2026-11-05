@@ -322,6 +322,25 @@ describe('toggleStageAbsent', () => {
     expect(second.bounds!.barStart).toBe(firstBarStart);
   });
 
+  it('lets the last active stage go absent, leaving a child-less fragment (ADR-042 §4)', () => {
+    const stages = [makeStage('A', 1, 1, false), makeStage('B', 2, 1, false)];
+    const assignments = prePopulateStages(stages, makeSelection(1, 4));
+    const none = toggleStageAbsent(toggleStageAbsent(assignments, 'A', true), 'B', true);
+    expect(none.every(a => a.absent && a.bounds === null)).toBe(true);
+    expect(computeStagesComplete(none)).toBe(true);
+  });
+
+  it('restores a stage from zero active as unplaced, for the handler to re-place', () => {
+    const stages = [makeStage('A', 1, 1, false), makeStage('B', 2, 1, false)];
+    const assignments = prePopulateStages(stages, makeSelection(1, 4));
+    const none = toggleStageAbsent(toggleStageAbsent(assignments, 'A', true), 'B', true);
+    const restored = toggleStageAbsent(none, 'A', false);
+    const a = restored.find(x => x.stageId === 'A')!;
+    expect(a.absent).toBe(false);
+    expect(a.bounds).toBeNull();
+    expect(hasUnplacedWantedStage(restored)).toBe(true);
+  });
+
   it('does not toggle required stages', () => {
     const assignments = makeOptAssignments();
     const updated = toggleStageAbsent(assignments, 'A', true);

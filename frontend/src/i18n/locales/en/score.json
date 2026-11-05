@@ -19,10 +19,9 @@
   },
   "stageList": {
     "stageAria": "Stage: {{name}}",
-    "toggleAria": "{{name}}: {{state}}{{suffix}}",
+    "toggleAria": "{{name}}: {{state}}",
     "absent": "absent",
     "present": "present",
-    "cannotRemoveLast": " (cannot remove last active stage)",
     "requiredTitle": "Required stage",
     "orphanWarn": "⚠ stage not in current concept",
     "boundsError": "! outside main bracket"
