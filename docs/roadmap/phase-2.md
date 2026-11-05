@@ -442,15 +442,10 @@ exercises with item-level progress tracking. Agreed to precede the blog.
 - **v1 scope:** one answer family (`identify_concept`), two presentations
   (notation, listening). Localization tasks ("click the cadence arrival"),
   error detection, and the other `extended-features.md` families are
-  recorded as future work. **Capture extensions land here** (re-homed from
-  Component 12's carried list, 2026-08-26): the two capturing types
-  (`harmony_object`, `fragment_pointer`) get declarations on the concept
-  payload, capture UI, write validation, and read-model surfacing — not just
-  the triage the earlier wording promised. **Under review (2026-10-08):**
-  Track E stage E1 re-examines every capture extension
-  (`post_evasion_harmony` is likely a computed lookup, and the pointer fields
-  need confirmation UI rather than capture). If E1 so rules, this scope moves
-  to Track E (E3); see `track-e-editorial-acceleration.md`.
+  recorded as future work. **Capture extensions moved to Track E stage E3** (2026-11-05):
+  E1 removed `post_evasion_harmony` and the `harmony_object` type in favour of a
+  computed lookup, and the `fragment_pointer` fields need only confirmation UI. See
+  `track-e-e1-graph-revision.md`.
 
 The `exercise_session` / `exercise_result` tables ship in Component 12
 regardless, so history is recorded from the first exercise ever answered.
@@ -583,6 +578,9 @@ second-language content machinery (ADR-006).
 | Prose annotation policy | Prose says what the structured fields cannot; references to other passages live outside the prose (2026-10-08) | `../howto/prose-annotation-guidelines.md` |
 | M8 slot | Pulled into Track E stage E3 (2026-10-08) | this doc, Track M; `track-e-editorial-acceleration.md` |
 | Production launch | Postponed (2026-10-08); the planning report stays open | `../reports/production-launch-planning.md` |
+| Capture extensions (successor to the 2026-08-26 row) | Moved from Component 15 to Track E stage E3; `post_evasion_harmony` computed (2026-11-05) | `track-e-e1-graph-revision.md`; `capture_extensions.md` |
+| Stage presence | Optional in structure, expected in data; a stage is tagged only where its definition holds (2026-11-05) | ADR-042 |
+| Public "how we analyse" page | Yes, built from the tagging guidelines, alongside the production launch (2026-11-05) | `track-e-editorial-acceleration.md` |
 
 Per the Definition of Done, non-obvious decisions made during implementation
 get ADRs; the registration/role-model migration in particular should be

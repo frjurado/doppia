@@ -116,7 +116,7 @@ new properties. Definitions are editorial text, so Francisco reviews these too.
 
 ## Part 3 — Records
 
-### Step 10 — Design documents and ADR
+### Step 10 — Design documents and ADR — done 2026-11-05
 
 - `cadences-design.md`: amend decision 4 ("optional in structure, expected in
   data"), update the BOOL list in decision 7, record the `CadenceFunction`
@@ -131,31 +131,33 @@ new properties. Definitions are editorial text, so Francisco reviews these too.
 - `formal-function-design-notes.md`: a pointer to the re-deferred items (§ D).
 - `track-e-editorial-acceleration.md`: mark the E1 decisions settled.
 
-### Step 11 — Tagging guidelines
+### Step 11 — Tagging guidelines — done 2026-11-05
 
 Write `docs/howto/tagging-guidelines.md` (P11), including the `CadenceFunction`
 rulings, the stage rule, and the bounds rule for a terminal-dominant DA. Add it to
 the CLAUDE.md documentation table.
 
-### Step 12 — Prose guidelines
+### Step 12 — Prose guidelines — done 2026-11-05
 
 The document says to revisit after E1. Add: any `confidence` below *secure* needs
 the argument; the galant-habit and denied-way-station cases name themselves in
 prose; the prior AC of a reopened HC names the reopening (Q8).
 
-### Step 13 — Reference annotations
+### Step 13 — Reference annotations — done 2026-11-05
 
 Turn `corpus-test-cases.md` into a machine-readable fixture under
 `backend/tests/fixtures/`: movement, bars, concept label(s), page reference,
 and a flag for Caplin's own open ambiguities. **Labels and bar numbers only**
-(Q9), because the repository is public. Check bar numbers against the MEI `mn`
-values before E2 relies on them.
+(Q9), because the repository is public. It lives in
+`backend/tests/fixtures/caplin-reference/`, and a unit test keeps its ids valid
+against the graph. **E2 checks the bar numbers against the MEI `mn` values before
+relying on them;** that has not been done.
 
 ---
 
 ## Part 4 — Tool change
 
-### Step 14 — Allow a fragment with every stage absent
+### Step 14 — Allow a fragment with every stage absent — done 2026-11-05
 
 Needed before a terminal-dominant DA can be tagged (P10). Commit type `feat:`, on
 its own, separate from the seed commits.

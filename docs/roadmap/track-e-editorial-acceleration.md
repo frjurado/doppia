@@ -16,6 +16,7 @@ component-plan model (`component-12-user-infrastructure.md`).
 - [`../adr/ADR-042-stage-presence.md`](../adr/ADR-042-stage-presence.md):
   optional in structure, expected in data; a stage is tagged only where its
   definition holds.
+- [`../howto/tagging-guidelines.md`](../howto/tagging-guidelines.md): how to tag.
 - [`../howto/prose-annotation-guidelines.md`](../howto/prose-annotation-guidelines.md):
   what fragment commentary contains, and the review checklist applied to it.
 
@@ -162,8 +163,8 @@ disagreements listed for review.
 - expected-shape defaults per E1's ruling (for example the final tonic
   toggled absent for evaded and abandoned cadences);
 - the selection's arrival DCML label used to rank the concept picker;
-- `post_evasion_harmony` computed; confirmation UI for the `fragment_pointer`
-  fields;
+- the initiating harmony of an evaded cadence computed; confirmation UI for the
+  `fragment_pointer` fields, accepting a deceptive target;
 - the ADR-041 migration (`origin`, `origin_ref`, `value_provenance`) and
   preselected-value styling;
 - the annotator `confidence` field (three values, default *secure*).
@@ -251,9 +252,7 @@ runs by default.
 
 - **`phase-2.md`:** Track E placed in the order; "No AI layer" amended per
   ADR-041 § 1; decisions-log rows added; production launch marked postponed.
-- **Component 15:** its capture-extension scope (decisions log, 2026-08-26)
-  moves to Track E once E1 rules on it. Until then the Component 15 text
-  stands, with a pointer here.
+- **Component 15:** its capture-extension scope moved to E3 (2026-11-05).
 - **Track M:** M8 pulled into E3. Other rows unchanged.
 
 ---

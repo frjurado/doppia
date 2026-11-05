@@ -175,6 +175,7 @@ Before finishing any implementation task:
 | `docs/adr/` | Architecture Decision Records for all non-obvious decisions |
 | `docs/roadmap/phase-2.md` | Phase 2 component order, Track M, and the decisions log |
 | `docs/roadmap/track-e-editorial-acceleration.md` | Track E stages (E0–E6), decisions taken and deferred; governed by ADR-041 |
+| `docs/howto/tagging-guidelines.md` | How to tag: fragment bounds, stages, function rulings, and the cases that need a rule |
 | `docs/howto/prose-annotation-guidelines.md` | What fragment prose contains and the review checklist (P1–P8) applied to it |
 | `docs/roadmap/phase-2-entry-backlog.md` | Everything Phase 1 deliberately left open — first input to Phase-2 planning |
 | `docs/deployment.md` | Staging/production setup, deploy flow, re-ingestion protocol, free-tier operations |
