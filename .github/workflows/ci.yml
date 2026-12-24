@@ -130,8 +130,15 @@ jobs:
         run: pip install pip-audit==2.10.1
 
       # Blocking: fails the job (and CI) on any backend advisory.
+      #
+      # One waiver (2026-12-24): CVE-2026-137940, a crash in Pillow's ImageMath on
+      # a crafted TIFF. Pillow only arrives through music21 -> matplotlib, and
+      # nothing here calls ImageMath. Fixed in Pillow 13.1.0, not yet on PyPI:
+      # REMOVE the flag once it is.
       - name: pip-audit (backend requirements)
-        run: pip-audit -r backend/requirements.txt --no-deps
+        run: >-
+          pip-audit -r backend/requirements.txt --no-deps
+          --ignore-vuln CVE-2026-137940
 
       - name: Set up Node 20
         if: ${{ !cancelled() }}
