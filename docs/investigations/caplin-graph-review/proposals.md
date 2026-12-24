@@ -553,8 +553,8 @@ pre-dominant with no Dominant stage. K280/ii mm. 53–54 has a Dominant stage wi
 `Cadential64` on a 6-4 that never reaches V, and ends there. These are the P10
 cases as written, tagged before P10 existed.
 
-**Audit list for Step 15.** Reviewed by Francisco 2026-12-24, who has made the
-changes on staging, except the two K281/i fragments, which wait for Step 14 there.
+**Audit list for Step 15.** Reviewed by Francisco 2026-12-24, who has made all
+the changes on staging.
 
 | Fragment | Status | Now | Outcome |
 |---|---|---|---|
@@ -563,7 +563,7 @@ changes on staging, except the two K281/i fragments, which wait for Step 14 ther
 | K279/i mm. 34–35 | approved | PAC, `WayStation` | `LimitedScope`: a codetta inside a closing section |
 | K280/i mm. 46–48 | submitted | PAC, `WayStation` | Evaded Cadence, `WayStation`; see below |
 | K280/i mm. 134–136 | submitted | PAC, `WayStation` | The recapitulation counterpart; same answer |
-| K281/i mm. 27, 96 | submitted | DA, `Premature`, `WayStation`, Dominant stage | Caplin reads m. 27 as a slightly premature dominant arrival from an ongoing Prinner (p. 176 n. 68), so the concept is right. It is a terminal dominant: remove the stage (P10), and `Independent` (Q3). Needs Step 14 on staging |
+| K281/i mm. 27, 96 | submitted | DA, `Premature`, `WayStation`, Dominant stage | Caplin reads m. 27 as a slightly premature dominant arrival from an ongoing Prinner (p. 176 n. 68), so the concept is right. It is a terminal dominant: remove the stage (P10), and `Independent` (Q3) |
 
 **K280/i mm. 46–48.** The content is a PAC: root-position I, with 1 in the melody.
 Caplin allows an evaded reading over exactly that content, and says that the
