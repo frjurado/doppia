@@ -553,27 +553,25 @@ pre-dominant with no Dominant stage. K280/ii mm. 53–54 has a Dominant stage wi
 `Cadential64` on a 6-4 that never reaches V, and ends there. These are the P10
 cases as written, tagged before P10 existed.
 
-**Audit list for Step 15.** Harmony labels are DCML's, read from staging. Each item
-is Francisco's call.
+**Audit list for Step 15.** Reviewed by Francisco 2026-12-24, who has made the
+changes on staging, except the two K281/i fragments, which wait for Step 14 there.
 
-| Fragment | Status | Now | Question |
+| Fragment | Status | Now | Outcome |
 |---|---|---|---|
-| K281/i m. 27 | submitted | DA, `Premature`, `WayStation`, Dominant stage | Caplin reads this as a slightly premature dominant arrival from an ongoing Prinner, with no cadential progression (p. 176 n. 68), so the concept is right. That makes it a terminal dominant: under P10, remove the stage. Under Q3, `WayStation` becomes `Independent`. Needs Step 14 |
-| K281/i m. 96 | submitted | Same | The recapitulation counterpart; same answer |
-| K279/ii mm. 37–41 | approved | DA, `ECP`, three stages | The prose rests on the seventh, but the labels show V on beat 1 and V⁷ on beat 2. A seventh added after the arrival does not weaken an HC (p. 23 n. 70; p. 191). HC or DA? |
-| K279/i mm. 23–24 | approved | HC, `WayStation`, `ClosesContinuation` | An internal HC, so `Independent` under Q3. See the note below |
-| K279/i mm. 77–78 | approved | Same | Same |
-| K279/i mm. 85–86 | approved | HC, `WayStation` | `Independent` under Q3 |
-| K279/i mm. 34–35 | approved | PAC, `WayStation` | P5 says a PAC is never a way station: which function? |
-| K280/i mm. 46–48 | submitted | PAC, `WayStation` | Same |
-| K280/i mm. 134–136 | submitted | PAC, `WayStation` | Same |
+| K279/ii mm. 37–41 | approved | DA, `ECP`, three stages | **No change.** The dominant goes from a cadential 6-4 straight to V⁷ (DCML: `V(64)`, then `V7`), so no triad ever arrives. The first version of this list read the 6-4 as a plain V and wrongly suggested an HC. This is a final dominant with a seventh (pp. 188–191), so the stages stand. DCML labels it HC: a genuine disagreement for E2 |
+| K279/i mm. 23–24, 77–78, 85–86 | approved | HC, `WayStation` | `Independent` (Q3) |
+| K279/i mm. 34–35 | approved | PAC, `WayStation` | `LimitedScope`: a codetta inside a closing section |
+| K280/i mm. 46–48 | submitted | PAC, `WayStation` | Evaded Cadence, `WayStation`; see below |
+| K280/i mm. 134–136 | submitted | PAC, `WayStation` | The recapitulation counterpart; same answer |
+| K281/i mm. 27, 96 | submitted | DA, `Premature`, `WayStation`, Dominant stage | Caplin reads m. 27 as a slightly premature dominant arrival from an ongoing Prinner (p. 176 n. 68), so the concept is right. It is a terminal dominant: remove the stage (P10), and `Independent` (Q3). Needs Step 14 on staging |
 
-**A note on K279/i mm. 23–24 and 77–78.** Q3 stands, but these two are the cases
-that test it. Caplin's third reason for denying way-station status is that new
-material follows an internal HC, while a way station repeats. Here the prose says
-the continuation repeats. Two of his three reasons still hold, and
-`ClosesContinuation` already points to `Independent`, since that schema is only
-meaningful there.
+**K280/i mm. 46–48.** The content is a PAC: root-position I, with 1 in the melody.
+Caplin allows an evaded reading over exactly that content, and says that the
+one-more-time technique is then essential to it (p. 177; his cases include K281/i
+m. 30 and K283/i m. 38). It is present here: m. 48 takes up the material of m. 43
+an octave lower, over the same harmonies, and reaches the PAC at m. 54. DCML labels
+m. 48 PAC, and Caplin accepts a several-PACs reading of a similar passage in K310/i
+(pp. 212–213), so it is a case for lowered confidence and an argument in the prose.
 
 ---
 

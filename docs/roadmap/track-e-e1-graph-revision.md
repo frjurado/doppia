@@ -180,7 +180,7 @@ The backend needs no change (`sub_parts` defaults to empty).
 
 ## Part 5 — Existing fragments
 
-### Step 15 — Audit list
+### Step 15 — Audit list — seven of nine done 2026-12-24
 
 The nine fragments are listed in `proposals.md` § E. Corrections are editorial:
 Francisco makes them in the tool, one by one (ADR-041). No bulk rewrite of

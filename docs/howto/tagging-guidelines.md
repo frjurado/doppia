@@ -89,7 +89,8 @@ authentic cadence was expected.
 - **A seventh or inversion added *after* the arrival does not cancel a half
   cadence** (p. 23 n. 70). What counts is the dominant as it arrives. V on the
   downbeat and V7 on the next beat is a half cadence, unless something else argues
-  against it.
+  against it. **A cadential 6-4 is not that V.** If the 6-4 goes straight to V7, no
+  triad has arrived, and it is a Dominant Arrival (K279/ii m. 41).
 - **Final or terminal?** A *final* dominant ends a cadential progression. A
   *terminal* dominant is the last harmony of a prolongational or sequential
   progression. Which one it is decides the stages (§ 2). No property records it.
@@ -114,6 +115,16 @@ defines Independent and Way Station for IACs and authentic deviations only.
 
 A PAC is never a way station, and an HC is one only when it is a Reopened Half
 Cadence (p. 128). A transition never ends with a PAC: that is a fusion (pp. 80–82).
+
+**A PAC that does not seem to close.** If you want to call a PAC a way station, ask
+whether it is a PAC at all. Root-position I with 1 in the melody can still be an
+Evaded Cadence, but only if the music then goes back and tries again (the
+one-more-time technique): that repetition is essential to the reading (p. 177).
+
+- It goes back: Evaded Cadence, `WayStation`, with no Final Tonic stage. Lower the
+  confidence, and argue it in the prose.
+- It does not go back: it is a PAC, with `LimitedScope` if it closes only a small
+  unit. A stronger PAC later on is not enough to make this one evaded.
 
 `PhraseClosure` and `ThemeClosure` are only meaningful with `Independent`.
 

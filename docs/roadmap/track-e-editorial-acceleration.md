@@ -261,7 +261,9 @@ runs by default.
 
 Carried from the report § 8:
 
-- the DCML `cadence` column and its inventory (start of E2);
+- ~~the DCML `cadence` column~~: it exists upstream. Eleven movements sampled on
+  2026-12-24 use PAC, IAC, HC, EC and DC. Still to do at the start of E2: the full
+  inventory, and whether our prepared corpus version carries it;
 - current fragment counts by status and movement on staging, and the size of
   the PAC/IAC soprano test set (start of E2/E4);
 - how many fragments sit on recurring spans in K279/K280 (start of E5).
