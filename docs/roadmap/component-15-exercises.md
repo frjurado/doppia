@@ -262,27 +262,16 @@ presentations (notation, listening). Recorded for later, mostly from
 - **Adaptive difficulty (Elo/IRT)** — Phase 3, gated on accumulated
   `exercise_result` data; enabled by the item-level recording above.
 
-**Capture extensions are built here, not merely triaged** (decided 2026-08-26,
-Component 12 planning; recorded in `phase-2.md` § Decisions Log and
-`component-12-user-infrastructure.md` § Decisions 1). The unimplemented
-capture-extensions concept (`../architecture/capture_extensions.md`; needed by
-evaded cadence, closing section, standing on the dominant) was triage item 13
-and briefly sat with Component 12; it is tagging *capture* work unrelated to
-user infrastructure, and this is the component where its absence bites, since
-exercisability depends on it.
+**Capture extensions moved to Track E (2026-11-05).** They were re-homed here on
+2026-08-26, because exercisability depends on them. The E1 review then ruled:
+`post_evasion_harmony` is removed and computed, `harmony_object` goes with it, and
+the `fragment_pointer` fields need confirmation UI for their pre-population. Both
+remaining pieces are built in Track E stage E3, ahead of this component, which
+keeps none of this scope. See `track-e-e1-graph-revision.md` and
+`../architecture/capture_extensions.md`.
 
-Accepted cost of the move: `ReopeningHalfCadence` fragments tagged before this
-component keep missing their constitutive pointer. Triage which concepts are
-cleanly exercisable as part of building the two capturing types, rather than as
-a separate pass.
-
-> **Under review (2026-10-08).** Track E stage E1 re-examines every capture
-> extension before any is built. `post_evasion_harmony` is likely a computed
-> lookup (the evasion sits immediately after the cadence fragment's end), not
-> annotator input. The `fragment_pointer` fields need confirmation UI for their
-> already-designed pre-population, not inference. If E1 so rules, the build
-> moves to Track E stage E3, ahead of this component. See
-> `track-e-editorial-acceleration.md` § Decisions.
+Triage of which concepts are cleanly exercisable stays here. `ReopeningHalfCadence`
+fragments tagged before E3 keep missing their pointer until confirmed.
 
 ---
 

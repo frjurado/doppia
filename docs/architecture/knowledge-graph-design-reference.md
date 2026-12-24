@@ -167,6 +167,16 @@ Edge properties on `CONTAINS` are for structural metadata only: `order` and `req
 
 The constraint is expressed by *which node the edge points to*, not by edge metadata.
 
+#### What is expected of a stage
+
+`required` stays `false` on the cadence domain's `CONTAINS` edges, because the
+deviations are defined by breaking the stages the theory requires. What the theory
+expects is recorded separately, as the concept field `expected_stages` (stage id →
+`expected` | `absent`; unlisted = optional; inherited down `IS_SUBTYPE_OF`). Defaults
+and checks read it; it never blocks a submission. A stage is tagged only where its
+definition holds, so a fragment may have fewer stages than its concept contains, or
+none. See ADR-042.
+
 #### Inheritance of `CONTAINS` edges
 
 `CONTAINS` edges are inherited down the `IS_SUBTYPE_OF` hierarchy by query convention. Neo4j does not propagate edges automatically — inheritance is implemented in the query: when resolving the full structure of a concept, traverse `IS_SUBTYPE_OF` upward, collect all `CONTAINS` edges at every level, and merge them sorted by `order`.
@@ -390,6 +400,20 @@ Predominant
 | A stage concept whose sub-stages should appear as visual segments within its bracket row | Set `display_mode: 'segment'` on the sub-stage `CONTAINS` edges |
 
 ---
+
+#### Features of a concept's relation to its surroundings
+
+Information about how an instance relates to its context is stored in one of three
+ways (Caplin review, E1; `docs/investigations/caplin-graph-review/proposals.md`
+P2):
+
+1. **A judgement about the instance itself → a BOOL property.** Only one fragment
+   is involved, and the notes do not settle it (`Elided`, `Covered`).
+2. **A relation to a later unit that is itself tagged → `FOLLOWS` plus a backward
+   pointer** (`ReopeningHalfCadence`, `ClosingSection`).
+3. **A fact already in the analysis data or the notes → computed,** never typed by
+   the annotator. If stored, stored as a reference to the data, not a copy (the
+   initiating harmony of an evaded cadence, texture, metric position).
 
 ### 12. Decision Flowchart
 

@@ -27,24 +27,25 @@ The theoretical reference throughout is Caplin, *Cadence: A Study of Closure in 
 ```
 Cadence  [abstract; top_level_taggable: false]
 │ contains:   InitialTonic (1), PreDominant (2), Dominant (3)   — all required: false
-│ schemas:    CadenceFunction, PhraseClosure, ThemeClosure,
-│             ECP, Covered, Unison
+│ schemas:    CadenceFunction, PhraseClosure, ThemeClosure, ECP
 │
 ├── AuthenticCadence
 │   │ contains:  FinalTonic (4, required: false)
+│   │ schemas:   Elided
 │   ├── AuthenticCadenceRealised
-│   │   │ schemas: ReinterpretedAsHC
+│   │   │ schemas: ReinterpretedAsHC, Covered
 │   │   ├── PerfectAuthenticCadence
 │   │   └── ImperfectAuthenticCadence
-│   │         schemas: IACSopranoDegree
+│   │         schemas: IACSopranoDegree, PrinnerCadence
 │   ├── DeceptiveCadence
-│   ├── EvadedCadence            [capture_extensions: post_evasion_harmony]
+│   │     schemas: DeceptiveSD3
+│   ├── EvadedCadence
 │   └── AbandonedCadence
 │
 └── HalfCadence
     ├── HalfCadenceRealised      [top_level_taggable: true]
     │   │ schemas: HalfCadenceShape
-    │   └── ReopeningHalfCadence  [FOLLOWS AuthenticCadenceRealised;
+    │   └── ReopeningHalfCadence  [FOLLOWS AuthenticCadenceRealised, DeceptiveCadence;
     │                              capture_extensions: prior_ac_pointer]
     └── DominantArrival
           schemas: Premature
@@ -352,7 +353,7 @@ Theme-level: `MainTheme`, `Transition`, `SubordinateTheme`, `Coda`.
 
 **`backend/seed/domains/prolongation.yaml`**
 
-- `ContrapuntalCadence` (with `CONTRASTS_WITH` → `AuthenticCadence`; the future Prolongation domain will split this into Soprano / Tenor / Alto variants, probably as a `DominantInversion` property rather than as three sibling subtypes).
+- `ContrapuntalCadence`, named "Prolongational Closure" since E1, following Caplin (with `CONTRASTS_WITH` → `AuthenticCadence`; ~~the future Prolongation domain will split this into Soprano / Tenor / Alto variants, probably as a `DominantInversion` property rather than as three sibling subtypes).~~ (dropped in E1: Caplin gives the split no basis)
 
 All stubs carry `stub: true`, `top_level_taggable: false`, and a placeholder definition ("Stub: defined in the X domain."). When their home domain is built out, the `stub` flag is removed and the definition filled in — the seed script's `MERGE` semantics handle the promotion transparently.
 
@@ -431,6 +432,33 @@ The following are deferred to the appropriate later step or to community / peer 
 
 ---
 
+## Amendments from the Caplin review (E1, 2026-11-05)
+
+The review is in `docs/investigations/caplin-graph-review/`. Where this document's
+concept inventory and property sections disagree with the YAML, the YAML is
+authoritative; they record the original design.
+
+- **Removed:** `Unison` (a texture fact, computed in E4); `post_evasion_harmony`
+  and the `harmony_object` type (a lookup, shown as Caplin's *initiating harmony*).
+- **Added:** `Elided`, `PrinnerCadence`, `DeceptiveSD3`, a tonic-substitute value
+  on `Stage1Components`, and `expected_stages` (ADR-042).
+- **Moved:** `Covered` from `Cadence` to `AuthenticCadenceRealised`, narrowed to
+  Caplin's sense.
+- **Renamed (`name` only):** `HalfCadenceRealised` is "Half Cadence", `HalfCadence`
+  is "Half Cadence (General)", `ReopeningHalfCadence` is "Reopened Half Cadence",
+  `ContrapuntalCadence` is "Prolongational Closure", `Basic` is "Simple (I–V)".
+- **Contextual features** follow one rule. A judgement about the arrival itself is
+  a BOOL on the cadence. A relation to a later tagged unit is `FOLLOWS` plus a
+  backward pointer. A fact already in the analysis data or the notes is computed.
+- **`CadenceFunction` is a recorded departure from Caplin.** He defines Independent
+  and Way Station for IACs and authentic deviations only, relative to an expected
+  PAC. Doppia gives every cadence a function, and "Independent" means "closes its
+  unit on its own terms and does not stand in for a PAC". This gives every fragment
+  a function. The cost is four cases needing a ruling, recorded in
+  `docs/howto/tagging-guidelines.md` § 5.
+
+---
+
 ## Hard-locked decisions from the review
 
 For future reference, when this design is questioned:
@@ -438,11 +466,11 @@ For future reference, when this design is questioned:
 1. **Tripartite split (Basic / Deviation / Prolongational) dropped.** Single hierarchy under `Cadence` → `AuthenticCadence` / `HalfCadence`. Deviations are subtypes of their respective parents. Prolongational closure stubs out to the Prolongation domain (single `ContrapuntalCadence` stub for now).
 2. **Symmetric `*Realised` intermediate nodes.** Both `AuthenticCadenceRealised` and `HalfCadenceRealised` exist, partly for schema-hosting and partly for clarity of the proper-vs-deviation distinction. Asymmetric was a defensible alternative but rejected. (`HalfCadenceRealised` is itself directly taggable; `AuthenticCadenceRealised` is not, because it always resolves to PAC/IAC.)
 3. **Stages are leaf concepts, not compound nodes.** Component identity captured via property schemas, not via further `CONTAINS` substages.
-4. **All `CONTAINS` edges optional.** Morphological commitment lives in prose, not in structural required-ness. Trusts the cadence subtype to communicate expected shape.
+4. **All `CONTAINS` edges optional.** Morphological commitment lives in prose, not in structural required-ness. Trusts the cadence subtype to communicate expected shape. *Amended by ADR-042 (2026-11-05): optional in structure, expected in data. The deviations are defined by breaking the very stages the theory requires, so structural requiredness would reject correct tags; `expected_stages` records the expectation for defaults and checks.*
 5. **Function modelled as property, not as concept-type hierarchy.** `CadenceFunction` (ONE_OF: LimitedScope, WayStation, Independent), with `PhraseClosure` and `ThemeClosure` as two MANY_OF schemas only meaningful when `Independent` is selected.
 6. **Stage `top_level_taggable: false`.** Explicit override of ADR-011's default for the cadence-domain stages.
-7. **Bool-style properties use `cardinality: BOOL`.** The third cardinality, introduced in ADR-019; replaces the earlier "ONE_OF with two terminal values" workaround. Six such properties in the cadence domain (`ECP`, `Covered`, `Unison`, `Premature`, `ReinterpretedAsHC`, `Cadential64`).
-8. **Ambiguity captured by a `confidence` field plus prose, not by double-tagging.**
-9. **Cross-fragment relationships modelled only where they fit the `FOLLOWS` + backward-pointer pattern.** The Reopened HC case becomes the `ReopeningHalfCadence` concept (FOLLOWS `AuthenticCadenceRealised` + `prior_ac_pointer`). Relationships that don't fit — a WayStation's eventual terminal cadence — remain unmodelled (a WayStation may be unfulfilled, any cadence can be a terminal). The single-event Reinterpreted HC case is a property, not a cross-fragment link.
+7. **Bool-style properties use `cardinality: BOOL`.** The third cardinality, introduced in ADR-019; replaces the earlier "ONE_OF with two terminal values" workaround. Eight such properties in the cadence domain (`ECP`, `Elided`, `Covered`, `Premature`, `ReinterpretedAsHC`, `PrinnerCadence`, `DeceptiveSD3`, `Cadential64`).
+8. **Ambiguity captured by a `confidence` field plus prose, not by double-tagging.** *Shape settled in E1, built in E3: an ordinal with three values (e.g. secure / probable / contested), default secure, on the fragment base schema, with the argument in prose below secure. No field names the competing reading.*
+9. **Cross-fragment relationships modelled only where they fit the `FOLLOWS` + backward-pointer pattern.** The Reopened HC case becomes the `ReopeningHalfCadence` concept (FOLLOWS `AuthenticCadenceRealised` or `DeceptiveCadence` + `prior_ac_pointer`). Relationships that don't fit — a WayStation's eventual terminal cadence — remain unmodelled (a WayStation may be unfulfilled, any cadence can be a terminal). The single-event Reinterpreted HC case is a property, not a cross-fragment link.
 10. **Pedagogical sequencing anchored on realised forms.** Six `PREREQUISITE_FOR` edges, all pointing from/to the *realised* cadence concepts so each is non-derivable from `IS_SUBTYPE_OF` / `FOLLOWS`; the post-cadential and cross-fragment concepts carry none, and the normalise/denormalise policy is deferred. This pass also corrected `ClosingSection`'s `FOLLOWS` target to `AuthenticCadenceRealised`. See ADR-020.
 11. **Stage properties stored as child fragments, not as JSON keys.** All confirmed cadence stages (required or confirmed-present optional) become child fragment rows using `parent_fragment_id`, with `concept_id` set to the stage concept's id and `summary.properties` holding any stage property values filled in. There is no `stages` key in the parent fragment's `summary`. Stage schemas are all `required: false`; a child fragment's existence asserts stage presence and location, and property values are optional enrichment. See `docs/architecture/fragment-schema.md` § "Stage sub-fragments."

@@ -91,11 +91,11 @@ class TestSpanishOverlay:
     ) -> None:
         """Null is "fall back to English", and most values are in this shape."""
         overlay = TranslationOverlay(db_session)
-        result = await overlay.value_translations(["Independent"], "es")
+        result = await overlay.value_translations(["ClosesSentence"], "es")
 
-        value = result.get("Independent")
+        value = result.get("ClosesSentence")
         assert value is not None
-        assert value.name == "Independiente"
+        assert value.name == "Cierra una Sentencia"
         assert value.short_name is None
         assert value.description is None
 

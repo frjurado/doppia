@@ -13,6 +13,10 @@ component-plan model (`component-12-user-infrastructure.md`).
 - [`../adr/ADR-041-editorial-machine-assistance-and-provenance.md`](../adr/ADR-041-editorial-machine-assistance-and-provenance.md):
   machines propose; only human actions produce approved data; provenance is
   recorded at fragment and value level.
+- [`../adr/ADR-042-stage-presence.md`](../adr/ADR-042-stage-presence.md):
+  optional in structure, expected in data; a stage is tagged only where its
+  definition holds.
+- [`../howto/tagging-guidelines.md`](../howto/tagging-guidelines.md): how to tag.
 - [`../howto/prose-annotation-guidelines.md`](../howto/prose-annotation-guidelines.md):
   what fragment commentary contains, and the review checklist applied to it.
 
@@ -64,15 +68,25 @@ default or computed field shapes E3 and E4 and the DCML→graph mapping in E2.
 | Model pre-analysis of fine typology | Deferred; needs the blind-sample protocol first | ADR-041 § 6 |
 | Production launch | Postponed; `production-launch-planning.md` stays open as written | `phase-2.md` |
 
+### Taken in E1 (2026-11-05)
+
+Taken, not yet applied: `track-e-e1-graph-revision.md` carries them out. Details
+are in `../investigations/caplin-graph-review/proposals.md`.
+
+| Decision | Resolution | Proposal |
+|---|---|---|
+| Hard-locked decision 4 (all `CONTAINS` optional) | Reaffirmed, with per-concept expected stages as data | P1 |
+| Stages where the definition fails | Tag no stage; a child-less fragment becomes possible | P10 |
+| `Unison`, `Covered`, elision, the contextual family | One three-way rule: add `Elided`, narrow `Covered`, retire `Unison` subject to the staging count | P2 |
+| Capture extensions | `post_evasion_harmony` computed, not stored in the field; pointer UI moves from Component 15 to E3 | P2 |
+| DCML→graph mapping policy | Set; applied in E2. Caplin's readings stored as a reference set | P4 |
+| Annotator `confidence` field | Kept: three values, default *secure*, prose required below it; no competing-reading field. Built in E3 | P5 |
+| Tagging guidelines | New `docs/howto/tagging-guidelines.md` in E1; a public version later | P11 |
+
 ### Deferred to a named stage
 
 | Question | Settled in | Notes |
 |---|---|---|
-| Hard-locked decision 4 (all `CONTAINS` optional): reaffirm, routing expected shape into defaults, or revisit | E1 | report § 4.3, § 4.5 kind 1 |
-| Property status of `Unison`, `Covered`; elision; the "contextual" feature family as one design question | E1 | criterion in report § 4.3 |
-| Capture extensions: re-home from Component 15; `post_evasion_harmony` as a computed lookup | E1 (decision), E3 (build) | report § 4.2 |
-| DCML→graph mapping policy (plagal cadences; evaded vs. abandoned; HC variants) | E1, applied in E2 | report § 4.4 |
-| Annotator `confidence` field (hard-locked decision 8, **specified but never implemented**) | E1 (still wanted? shape?), E3 (build) | `cadences-design.md` Open items |
 | Statistical defaults: threshold, minimum n, cold-start hint file | after E3, when enough approved data exists | report § 4.5 kind 2; placeholders ≥ 80 %, n ≥ 15 |
 | Passage-correspondence scope line vs. the excluded thematic relations | E5 design spike | report § 4.6; `knowledge-graph-domain-map.md` |
 
@@ -90,7 +104,10 @@ Sizes are relative (S/M/L), not dates.
 - ✅ `fragment-schema.md` example drift fixed (`SopranoPosition` → real
   schemas).
 
-### E1 — Graph review against Caplin *(M–L, reading-bound)*
+### E1 — Graph review against Caplin *(M–L, reading-bound)* — in progress
+
+**First pass reviewed 2026-11-04.** Implementation plan:
+[`track-e-e1-graph-revision.md`](track-e-e1-graph-revision.md).
 
 **Input:** Caplin, *Cadence* (the classical-style part), kept under the
 git-ignored `/private/sources/`; `backend/seed/domains/cadences.yaml`;
@@ -146,11 +163,11 @@ disagreements listed for review.
 - expected-shape defaults per E1's ruling (for example the final tonic
   toggled absent for evaded and abandoned cadences);
 - the selection's arrival DCML label used to rank the concept picker;
-- `post_evasion_harmony` computed; confirmation UI for the `fragment_pointer`
-  fields;
+- the initiating harmony of an evaded cadence computed; confirmation UI for the
+  `fragment_pointer` fields, accepting a deceptive target;
 - the ADR-041 migration (`origin`, `origin_ref`, `value_provenance`) and
   preselected-value styling;
-- the annotator `confidence` field, if E1 keeps it.
+- the annotator `confidence` field (three values, default *secure*).
 
 **Pairs with Track M8** (harmony panel: degree vs. root semantics, local-key
 pre-population), which touches the same data. Pull it in here.
@@ -226,6 +243,8 @@ runs by default.
   data is sufficient.
 - **Component 6 per-event `bass_pitch`/`soprano_pitch`** beyond the E4
   arrival extractor. Its trigger remains the first non-DCML corpus.
+- **Public "how we analyse" page**, built from the tagging guidelines in both
+  languages, alongside the production launch.
 
 ---
 
@@ -233,9 +252,7 @@ runs by default.
 
 - **`phase-2.md`:** Track E placed in the order; "No AI layer" amended per
   ADR-041 § 1; decisions-log rows added; production launch marked postponed.
-- **Component 15:** its capture-extension scope (decisions log, 2026-08-26)
-  moves to Track E once E1 rules on it. Until then the Component 15 text
-  stands, with a pointer here.
+- **Component 15:** its capture-extension scope moved to E3 (2026-11-05).
 - **Track M:** M8 pulled into E3. Other rows unchanged.
 
 ---
@@ -244,7 +261,9 @@ runs by default.
 
 Carried from the report § 8:
 
-- the DCML `cadence` column and its inventory (start of E2);
+- ~~the DCML `cadence` column~~: it exists upstream. Eleven movements sampled on
+  2026-12-24 use PAC, IAC, HC, EC and DC. Still to do at the start of E2: the full
+  inventory, and whether our prepared corpus version carries it;
 - current fragment counts by status and movement on staging, and the size of
   the PAC/IAC soprano test set (start of E2/E4);
 - how many fragments sit on recurring spans in K279/K280 (start of E5).

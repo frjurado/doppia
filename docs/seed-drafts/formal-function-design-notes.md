@@ -127,3 +127,13 @@ Sonata form, sonata-rondo, etc. **Deferred** — these may get their own nodes w
 - Whether full-movement forms (sonata, rondo, …) earn nodes, and how they relate to the full-movement *functions* (exposition, development, …).
 - Sub-phrase functions (basic idea, contrasting idea, codetta) — scope and whether any connect to cadences strongly enough to warrant earlier modelling.
 - Reconciliation of the framing functions with the cadence-domain post-cadential concepts (above).
+
+---
+
+## Deferred here by the Caplin review (E1)
+
+Three items from `docs/investigations/caplin-graph-review/proposals.md` § D belong
+to this domain: the medial standing on the dominant (it follows a PAC, so
+`StandingOnTheDominant` cannot represent it), the fusion processes, and the missing
+closure targets (core, pre-core, retransition, contrasting middle, subordinate-theme
+part 1). The metric ratio also waits for tagged formal units.

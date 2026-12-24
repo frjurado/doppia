@@ -457,6 +457,8 @@ function carveBars(donorBars: number, stageWeight: number, totalWeight: number):
  *    The absorber inherits the vanishing stage's far boundary exactly — bar,
  *    beat float, and measure key — so the shared boundary against the stage
  *    beyond stays a single value and no overlap or gap can appear (§6A.4).
+ *  - With no active neighbour left, nothing absorbs the space: every stage may be
+ *    absent (ADR-042 §4). Contiguity governs the stages that are present.
  *
  * When a stage is re-enabled:
  *  - The nearest neighbour gives back proportional space based on default_weight.
@@ -482,10 +484,6 @@ export function toggleStageAbsent(
   if (stage.required) return assignments;
 
   if (newAbsent) {
-    // Prevent removing the last active stage — no neighbour would absorb the space.
-    const activeCount = sorted.filter(a => !a.absent).length;
-    if (activeCount <= 1) return assignments;
-
     // Find nearest active neighbour (left first, then right).
     const prevActive = sorted.slice(0, idx).reverse().find(a => !a.absent);
     const nextActive = sorted.slice(idx + 1).find(a => !a.absent);

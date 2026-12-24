@@ -112,8 +112,6 @@ export default function StageList({
 
   if (sorted.length === 0) return null;
 
-  const activeCount = assignments.filter((a) => !a.absent && !a.orphaned).length;
-
   return (
     <div className={styles.list} data-testid="stage-list">
       {sorted.map((assignment) => {
@@ -122,7 +120,6 @@ export default function StageList({
         // position, so a stage's colour stays stable as bounds move it around
         // the position-sorted list (Component 9 G2).
         const color = assignment.orphaned ? '#aaaaaa' : stageColor(assignment.order);
-        const isLastActive = !assignment.absent && !assignment.orphaned && activeCount === 1;
 
         return (
           <div
@@ -168,12 +165,9 @@ export default function StageList({
                     e.stopPropagation();
                     onToggleAbsent(assignment.stageId, !assignment.absent);
                   }}
-                  disabled={isLastActive}
-                  aria-disabled={isLastActive}
                   aria-label={t('stageList.toggleAria', {
                     name: assignment.stageName,
                     state: assignment.absent ? t('stageList.absent') : t('stageList.present'),
-                    suffix: isLastActive ? t('stageList.cannotRemoveLast') : '',
                   })}
                   data-testid={`absent-toggle-${assignment.stageId}`}
                 />

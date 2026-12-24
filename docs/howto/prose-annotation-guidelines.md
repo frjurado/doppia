@@ -1,14 +1,16 @@
 # Prose Annotation Guidelines
 
-**Status:** adopted 2026-10-08 (Track E, stage E0). Revisit after the Caplin
-graph review (E1) and once the review flags (E4, E6) have run over real prose.
+**Status:** adopted 2026-10-08 (Track E, stage E0); revised after the Caplin
+graph review, 2026-11-05. Revisit once the review flags (E4, E6) have run over
+real prose.
 **Applies to:** `fragment.prose_annotation`, the free-text commentary written
 in the tagging tool.
 **See also:** `../reports/editorial-acceleration-planning.md` § 4.7 (where this
 policy was agreed), `../adr/ADR-041-editorial-machine-assistance-and-provenance.md`,
 `../adr/ADR-006-internationalisation-strategy.md` (annotation translations),
 `../adr/ADR-007-prose-annotation-vectorisation.md` (prose as the future
-retrieval corpus), `../seed-drafts/cadences-design.md` § "Terminology and
+retrieval corpus), `tagging-guidelines.md` (how to tag; the rulings that rely on
+prose), `../seed-drafts/cadences-design.md` § "Terminology and
 prose conventions" (the conventions for concept *definitions*, which this
 document extends to fragment commentary)
 
@@ -54,6 +56,18 @@ dominant arrival, between a way station and an independent cadence.
 > *Read as an evaded rather than a deceptive cadence: the bass leaps away on
 > the expected arrival and the music restarts the cadential progression, so
 > the substitute chord does not end the gesture.*
+
+**The argument is required in these cases:**
+
+- any `confidence` below *secure*, once the field exists (Track E stage E3);
+- an IAC on scale degree 5.
+
+**Some tags only make sense with a sentence of prose** (`tagging-guidelines.md`
+§§ 5–6). The structured fields cannot say these, so the prose must:
+
+- an IAC that ends a complete main theme: name the galant habit;
+- a way station that is denied: say so;
+- an authentic cadence overridden by a Reopened Half Cadence: name the reopening.
 
 ### 2.2 Relation to context
 
@@ -167,7 +181,7 @@ nothing (ADR-041 § 2c); the editor resolves them.
 |---|---|---|---|
 | P1 | Prose **contradicts** a field or a harmony event (names a different cadence type, soprano degree, function, chord) | content | high |
 | P2 | Prose **restates** fields with nothing added (§ 3) | content | medium |
-| P3 | Doubtful case **without an argument**: the fragment carries a consistency flag, a DCML disagreement, or a low-agreement concept pair, and the prose gives no reason for the label (§ 2.1) | content | medium |
+| P3 | Doubtful case **without an argument**: the fragment carries a consistency flag, a DCML disagreement, a low-agreement concept pair, a `confidence` below *secure*, or one of the cases listed in § 2.1, and the prose gives no reason for the label | content | medium |
 | P4 | **Copied commentary**: identical or near-identical to another fragment's prose (§ 4) | content | medium |
 | P5 | **Terminology**: a concept or value named by a synonym rather than the graph's term, in the annotation language (§ 5) | form | low |
 | P6 | **Capitalisation/spelling** of graph terms inconsistent with the conventions (§ 5) | form | low |

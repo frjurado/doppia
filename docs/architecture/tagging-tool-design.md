@@ -105,6 +105,8 @@ An **absent toggle** in the stage list in the form panel (§7.3) lets the user e
 - In `contiguous` mode, the absent stage's proportional share is redistributed to its neighbours, shifting the split handle between them.
 - The bracket reappears (at its neighbours' current boundary) if the user re-enables the stage, and the neighbours' shared boundary shifts back to accommodate it.
 
+**Every optional stage may be absent** (ADR-042 § 4). With no neighbour left, nothing absorbs the space and no brackets remain. Contiguity governs the stages that are present, so a fragment with none is valid, and it is submitted with no child fragments. Re-enabling a stage from zero places the wanted stages across the selection. Nothing warns about a stage the theory expects: that is an E4 review flag, not a block.
+
 An optional stage at its pre-populated default position is valid data and counts toward submission — the annotator is not required to drag it. The user can refine the bounds by dragging (which sets `confirmed` on the stage assignment) or toggle it absent; both are optional actions. The only way an optional stage blocks submission is if it has an error state (bounds outside the main bracket). See §7.5.
 
 ### Compound stages and segmentation

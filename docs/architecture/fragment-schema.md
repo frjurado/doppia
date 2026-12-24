@@ -279,7 +279,7 @@ A missing key means no value was supplied for that schema. A `required: true` sc
 **`concept_extensions`** *(object, optional)*
 Concept-type-specific data declared by one or more of the fragment's concepts via their `capture_extensions` spec (see `docs/architecture/capture_extensions.md`). Keyed by field name as a flat namespace: if two of the fragment's concepts both declare the same field (e.g. both declare `harmony`), they share a single value — there are never two copies of the same analytical fact on one fragment. Concept-spec authors are responsible for ensuring that field names are either genuinely shared (same semantics, same type) or renamed to avoid collision.
 
-For most fragments this object is empty. It is populated when a concept declares a field that is not already captured by (a) the base schema, (b) `movement_analysis` (e.g. harmony), or (c) a sub-fragment via `CONTAINS`. `post_evasion_harmony` on an `EvadedCadence` is the canonical example.
+For most fragments this object is empty. It is populated when a concept declares a field that is not already captured by (a) the base schema, (b) `movement_analysis` (e.g. harmony), or (c) a sub-fragment via `CONTAINS`. `prior_cadence_pointer` on a `ClosingSection` is the canonical example.
 
 ---
 
