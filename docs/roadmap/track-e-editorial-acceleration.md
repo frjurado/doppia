@@ -70,8 +70,7 @@ default or computed field shapes E3 and E4 and the DCML→graph mapping in E2.
 
 ### Taken in E1 (2026-11-05)
 
-Taken, not yet applied: `track-e-e1-graph-revision.md` carries them out. Details
-are in `../investigations/caplin-graph-review/proposals.md`.
+Carried out per `track-e-e1-graph-revision.md`. Details are in `../investigations/caplin-graph-review/proposals.md`.
 
 | Decision | Resolution | Proposal |
 |---|---|---|
@@ -104,9 +103,9 @@ Sizes are relative (S/M/L), not dates.
 - ✅ `fragment-schema.md` example drift fixed (`SopranoPosition` → real
   schemas).
 
-### E1 — Graph review against Caplin *(M–L, reading-bound)* — in progress
+### E1 — Graph review against Caplin *(M–L, reading-bound)* — done 2026-12-24
 
-**First pass reviewed 2026-11-04.** Implementation plan:
+Implementation plan, with what was decided and done:
 [`track-e-e1-graph-revision.md`](track-e-e1-graph-revision.md).
 
 **Input:** Caplin, *Cadence* (the classical-style part), kept under the
@@ -261,9 +260,10 @@ runs by default.
 
 Carried from the report § 8:
 
-- ~~the DCML `cadence` column~~: it exists upstream. Eleven movements sampled on
-  2026-12-24 use PAC, IAC, HC, EC and DC. Still to do at the start of E2: the full
-  inventory, and whether our prepared corpus version carries it;
+- ~~the DCML `cadence` column and its inventory~~: verified 2026-12-24. All 54
+  movements carry it, in our local clone (`5337257`, identical to upstream) and in
+  the 15 movements of the staging archive. 1,115 labels: PAC 528, HC 398, EC 82,
+  IAC 69, DC 38. No PC. 18 of them sit on rows with no numeral;
 - current fragment counts by status and movement on staging, and the size of
   the PAC/IAC soprano test set (start of E2/E4);
 - how many fragments sit on recurring spans in K279/K280 (start of E5).

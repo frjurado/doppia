@@ -7,7 +7,8 @@ in
 (cited here as **P1**–**P12** and **Q1**–**Q11**). The track is defined in
 [`track-e-editorial-acceleration.md`](track-e-editorial-acceleration.md).
 
-**Status:** ready, 2026-11-05. All questions are answered (`proposals.md` § F).
+**Status:** closed 2026-12-24. Merged in PR #35; staging deployed, seeded, cleaned
+up and validated the same day. All questions are answered (`proposals.md` § F).
 This plan details stage E1 of the track document; it does not replace it.
 
 ---
@@ -180,12 +181,13 @@ The backend needs no change (`sub_parts` defaults to empty).
 
 ## Part 5 — Existing fragments
 
-### Step 15 — Audit list — seven of nine done 2026-12-24
+### Step 15 — Audit list — done 2026-12-24
 
 The nine fragments are listed in `proposals.md` § E. Corrections are editorial:
 Francisco makes them in the tool, one by one (ADR-041). No bulk rewrite of
-fragments, and no prose backfill (P5). The two K281/i dominant arrivals wait for
-Step 14.
+fragments, and no prose backfill (P5). The two K281/i dominant arrivals
+were edited on staging after the deploy, which also served as the browser check of
+Step 14: no problems.
 
 ---
 
